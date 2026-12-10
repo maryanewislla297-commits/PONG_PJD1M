@@ -21,7 +21,7 @@ public class IAPaddle : MonoBehaviour
         {
             if (ball.transform.position.y > transform.position.y)
             {
-                transform.Translate (Vector2.up * speed * Time.deltaTime);
+                transform.Translate(Vector2.up * speed * Time.deltaTime);
             }
 
             else if (ball.transform.position.y < transform.position.y)

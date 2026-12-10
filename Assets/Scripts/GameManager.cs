@@ -1,13 +1,13 @@
 using UnityEngine;
 using TMPro;
 
-public class GameManeger : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
     [SerializeField] private int playerScore;
     [SerializeField] private int aiScore;
     [SerializeField] private TextMeshProUGUI playerScoreText;
     [SerializeField] private TextMeshProUGUI aiScoreText;
-   
+
     public void PlayerAddPoint()
     {
         playerScore++;

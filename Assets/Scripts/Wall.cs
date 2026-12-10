@@ -2,19 +2,20 @@ using UnityEngine;
 
 public class Wall : MonoBehaviour
 {
-    [SerializeField] private GameManeger gameMeneger;
+    [SerializeField] private GameManager gameManager;
+
    private void OnCollisionEnter2D(Collision2D other)
     {
         if(other.gameObject.tag == "Ball")
         {
             if(CompareTag("AiWall"))
             {
-                gameMeneger.PlayerAddPoint();
+                gameManager.PlayerAddPoint();
             }
 
-            if (CompareTag("PlayeWalll"))
+            if (CompareTag("PlayerWall"))
             {
-                gameMeneger.AIAddPoint();
+                gameManager.AIAddPoint();
             }
 
             other.gameObject.GetComponent<Ball>().ResetBall();
