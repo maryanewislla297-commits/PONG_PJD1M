@@ -15,6 +15,8 @@ public class Ball : MonoBehaviour
 
     public bool isMoving;
 
+    public ParticleSystem collisionParticle;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -76,5 +78,32 @@ public class Ball : MonoBehaviour
         sr.enabled = true;
        
         Launch();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        PlayerPaddle playerPaddle = collision.collider.GetComponent<PlayerPaddle>();
+        if (playerPaddle)
+        {
+            EmitParticle(10);
+        }
+
+        IAPaddle iaPaddle = collision.collider.GetComponent<IAPaddle>();
+        if (iaPaddle)
+        {
+            EmitParticle(10);
+        }
+
+        Wall wall = collision.collider.GetComponent<Wall>();
+        if (wall)
+        {
+            EmitParticle(10);
+        }
+
+    }
+
+    private void EmitParticle(int amout)
+    {
+        collisionParticle.Emit(amout);
     }
 }
